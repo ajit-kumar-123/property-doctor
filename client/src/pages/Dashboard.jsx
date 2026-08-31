@@ -64,7 +64,7 @@ function Dashboard() {
         setError("");
 
         const response = await fetch(
-          "http://localhost:5000/api/properties/my",
+          "https://property-doctor.onrender.com/api/properties/my",
           {
             headers: {
               Authorization: `Bearer ${token}`,

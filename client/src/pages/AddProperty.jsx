@@ -64,7 +64,7 @@ function AddProperty() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/properties",
+        "https://property-doctor.onrender.com/api/properties",
         {
           method: "POST",
           headers: {

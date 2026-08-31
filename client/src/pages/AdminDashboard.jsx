@@ -32,7 +32,7 @@ function AdminDashboard() {
       setLoading(true);
 
       const response = await fetch(
-        "http://localhost:5000/api/admin/properties",
+        "https://property-doctor.onrender.com/api/admin/properties",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -88,7 +88,7 @@ function AdminDashboard() {
       setActionLoading(`${action}-${id}`);
 
       const response = await fetch(
-        `http://localhost:5000/api/admin/properties/${id}/${action}`,
+        `https://property-doctor.onrender.com/api/admin/properties/${id}/${action}`,
         {
           method: "PATCH",
           headers: {
