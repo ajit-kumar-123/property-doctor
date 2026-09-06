@@ -36,7 +36,7 @@ function Login() {
 
     try {
       const response = await fetch(
-        "https://property-doctor.onrender.com/api/auth/loginS",
+        "https://property-doctor.onrender.com/api/auth/login",
         {
           method: "POST",
           headers: {
@@ -49,9 +49,7 @@ function Login() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          data.message || "Login failed"
-        );
+        throw new Error(data.message || "Login failed");
       }
 
       // Save JWT token
@@ -60,18 +58,19 @@ function Login() {
         data.token
       );
 
-      // Save user
+      // Save user information
       localStorage.setItem(
         "propertyDoctorUser",
         JSON.stringify(data.user)
       );
 
-      // Dashboard par bhejo
+      // Go to dashboard
       navigate("/dashboard");
-
     } catch (error) {
+      console.error("Login error:", error);
+
       setError(
-        error.message || "Login failed"
+        error.message || "Login failed. Please try again."
       );
     } finally {
       setLoading(false);
@@ -83,13 +82,10 @@ function Login() {
       <Navbar />
 
       <section className="min-h-screen bg-gray-100 py-12 px-5">
-
         <div className="max-w-md mx-auto">
-
           <div className="bg-white rounded-2xl shadow-xl p-6 md:p-8">
 
             {/* HEADER */}
-
             <div className="text-center mb-8">
 
               <div className="w-16 h-16 bg-blue-50 text-blue-700 rounded-2xl flex items-center justify-center mx-auto mb-4">
@@ -107,11 +103,9 @@ function Login() {
               <p className="text-gray-500 mt-3">
                 Login to manage your property listings.
               </p>
-
             </div>
 
             {/* ERROR */}
-
             {error && (
               <div className="mb-6 bg-red-50 border border-red-200 text-red-700 rounded-xl p-4">
                 {error}
@@ -119,22 +113,18 @@ function Login() {
             )}
 
             {/* FORM */}
-
             <form
               onSubmit={handleSubmit}
               className="space-y-5"
             >
 
               {/* EMAIL */}
-
               <div>
-
                 <label className="block text-sm font-semibold text-gray-700 mb-2">
                   Email Address
                 </label>
 
                 <div className="relative">
-
                   <Mail
                     size={20}
                     className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
@@ -149,21 +139,16 @@ function Login() {
                     required
                     className="w-full border border-gray-200 rounded-xl py-3.5 pl-12 pr-4 outline-none focus:ring-2 focus:ring-blue-600"
                   />
-
                 </div>
-
               </div>
 
               {/* PASSWORD */}
-
               <div>
-
                 <label className="block text-sm font-semibold text-gray-700 mb-2">
                   Password
                 </label>
 
                 <div className="relative">
-
                   <Lock
                     size={20}
                     className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
@@ -178,13 +163,10 @@ function Login() {
                     required
                     className="w-full border border-gray-200 rounded-xl py-3.5 pl-12 pr-4 outline-none focus:ring-2 focus:ring-blue-600"
                   />
-
                 </div>
-
               </div>
 
               {/* LOGIN BUTTON */}
-
               <button
                 type="submit"
                 disabled={loading}
@@ -192,17 +174,12 @@ function Login() {
               >
                 <LogIn size={20} />
 
-                {loading
-                  ? "Logging In..."
-                  : "Login"}
+                {loading ? "Logging In..." : "Login"}
               </button>
-
             </form>
 
             {/* REGISTER */}
-
             <div className="text-center mt-7 pt-6 border-t">
-
               <p className="text-gray-600">
                 Don't have an account?
               </p>
@@ -214,13 +191,10 @@ function Login() {
                 <UserPlus size={18} />
                 Create Account
               </Link>
-
             </div>
 
           </div>
-
         </div>
-
       </section>
     </>
   );
